@@ -1,5 +1,5 @@
 def nn01() -> None:
-    print("nn01 is running")
+    print("nn01 ist running")
     try:
         import torch
         import torch.nn as nn
