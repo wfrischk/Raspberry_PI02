@@ -1,5 +1,5 @@
 
-from projekt02.llm_torch01 import main as llm_main
+from projekt02.cam_01 import main as llm_main
 
 def main() -> None:
     llm_main()
