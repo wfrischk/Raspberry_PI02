@@ -188,7 +188,32 @@ class ArducamClass(object):
         utime.sleep(0.1)
         self.Spi_write(0x07,0x00)
         utime.sleep(0.1)
-        
+
+    def close(self):
+        try:
+            self.spi.unlock()
+        except Exception:
+            pass
+        try:
+            self.spi.deinit()
+        except Exception:
+            pass
+        try:
+            self.i2c.unlock()
+        except Exception:
+            pass
+        try:
+            self.i2c.deinit()
+        except Exception:
+            pass
+        try:
+            self.SPI_CS.deinit()
+        except Exception:
+            pass
+
+    def __del__(self):
+        self.close()
+
     def Camera_Detection(self):
         while True:
             if self.CameraType==OV2640:
@@ -1203,30 +1228,33 @@ def main() -> None:
 
     print("Initializing camera...")
     cam = ArducamClass(OV2640)
-    cam.Camera_Detection()
-    cam.Set_Camera_mode(JPEG)
-    cam.Camera_Init()
+    try:
+        cam.Camera_Detection()
+        cam.Set_Camera_mode(JPEG)
+        cam.Camera_Init()
 
-    if args.count == 1:
-        if output_is_file:
-            target = output
-        else:
-            target = output / "capture_001.jpg"
-        saved = cam.capture_jpeg_to_file(target)
-        print(f"Saved image: {saved}")
-        if args.show:
-            subprocess.run(["xdg-open", str(saved)], check=False)
-        return
+        if args.count == 1:
+            if output_is_file:
+                target = output
+            else:
+                target = output / "capture_001.jpg"
+            saved = cam.capture_jpeg_to_file(target)
+            print(f"Saved image: {saved}")
+            if args.show:
+                subprocess.run(["xdg-open", str(saved)], check=False)
+            return
 
-    output.mkdir(parents=True, exist_ok=True)
-    for index in range(1, args.count + 1):
-        target = output / f"capture_{index:03d}.jpg"
-        saved = cam.capture_jpeg_to_file(target)
-        print(f"Saved image: {saved}")
-        if args.show:
-            subprocess.run(["xdg-open", str(saved)], check=False)
-        if index < args.count and args.interval > 0:
-            utime.sleep(args.interval)
+        output.mkdir(parents=True, exist_ok=True)
+        for index in range(1, args.count + 1):
+            target = output / f"capture_{index:03d}.jpg"
+            saved = cam.capture_jpeg_to_file(target)
+            print(f"Saved image: {saved}")
+            if args.show:
+                subprocess.run(["xdg-open", str(saved)], check=False)
+            if index < args.count and args.interval > 0:
+                utime.sleep(args.interval)
+    finally:
+        cam.close()
 
 
 if __name__ == "__main__":
