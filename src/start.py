@@ -1,6 +1,6 @@
 from projekt02.main import main
 # source .venv/bin/activate
-# python src/main.py
+# poetry run projekt02
 # PYTHONPATH=src poetry run python -m projekt02.cam_01
 
 

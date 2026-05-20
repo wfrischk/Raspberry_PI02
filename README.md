@@ -20,7 +20,7 @@ Funktionierendes Python-Template mit pyenv und Poetry.
 - App starten:
 	poetry run projekt02
 - Alternativ:
-	poetry run python src/main.py
+	poetry run python -m projekt02.main
 
 ## Entwickeln
 - Tests:
